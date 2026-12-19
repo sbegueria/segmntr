@@ -1,0 +1,41 @@
+Package: segmntr
+Title: Geophysical Event Catalogues from Segmented spar Cubes
+Version: 0.2.0
+Authors@R:
+    person("Santiago", "Beguería", email = "santiago.begueria@csic.es",
+           role = c("aut", "cre"))
+Description: The geophysical workflow layer on top of the spar out-of-core
+    segmentation engine. Reads gridded cubes from netCDF, turns a segmented spar
+    label cube into an event catalogue with physically weighted per-event metrics
+    (maximum affected area, area-weighted space-time volume, integrated severity),
+    and provides helpers for mapping events with terra, ggplot2 and Natural Earth
+    boundaries.
+License: GPL-3
+URL: https://github.com/sbegueria/segmntr, https://sbegueria.github.io/segmntr/
+BugReports: https://github.com/sbegueria/segmntr/issues
+Encoding: UTF-8
+Depends:
+    R (>= 3.5.0),
+    spar (>= 0.2.0)
+Imports:
+    terra,
+    ncdf4,
+    sf,
+    ggplot2,
+    tidyterra,
+    rnaturalearth,
+    rnaturalearthdata,
+    parallel
+Suggests:
+    benchmarkme,
+    knitr,
+    rmarkdown,
+    scales,
+    Hmisc,
+    testthat (>= 3.0.0)
+Remotes:
+    sbegueria/spar
+Config/testthat/edition: 3
+VignetteBuilder: knitr
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.2

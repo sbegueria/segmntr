@@ -1,0 +1,50 @@
+# The site does not exist until it is built and published (GitHub Pages).
+url: https://sbegueria.github.io/segmntr/
+
+template:
+  bootstrap: 5
+
+reference:
+  - title: Reading data
+    contents:
+      - read_cube
+      - read_cube_nc
+      - nc_time_to_date
+  - title: Event catalogue
+    contents:
+      - event_metrics
+  - title: Spatial helpers
+    contents:
+      - make_raster
+      - cell_area
+      - total_area
+      - cog
+  - title: Maps
+    contents:
+      - base_map
+      - boundary_layers
+      - world_countries
+      - world_coastline
+  - title: Benchmarking
+    contents:
+      - system_info
+      - benchmark_report
+  - title: Package
+    contents:
+      - segmntr-package
+
+articles:
+  - title: Get started
+    navbar: ~
+    contents:
+      - segmntr
+  - title: Tutorials
+    navbar: Tutorials
+    contents:
+      - single_event
+  - title: Concepts and methods
+    navbar: Concepts and methods
+    contents:
+      - articles/event-definition
+      - articles/event-properties
+      - articles/pipeline

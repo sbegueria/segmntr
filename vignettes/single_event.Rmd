@@ -1,0 +1,156 @@
+---
+title: "segmntr: anatomy of a single event"
+subtitle: "Per-event diagnostics from a bundled drought event"
+author: "Santiago Beguería"
+date: "`r format(Sys.time(), '%d %B, %Y')`"
+vignette: >
+  %\VignetteIndexEntry{Anatomy of a single event}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+output:
+  html_document:
+    highlight: tango
+    number_sections: yes
+    theme: readable
+    toc: yes
+    toc_float: true
+    collapsed: false
+abstract: "The per-event report `segmntr` produces for a single drought event: its spatio-temporal evolution, time-integrated magnitude and duration maps, area and intensity time series, and the track of its centre of gravity. It runs from a small bundled artifact — one event's sub-cube and label, extracted from the global SPEI segmentation (~a few MB) — so it needs no large download. No `spar` object is required here: the event is already a small dense array."
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo=FALSE, warning=FALSE, collapse=TRUE, message=FALSE,
+                      fig.width=7, fig.height=5)
+
+# segmntr provides the spatial helpers (no spar object needed here: the bundled
+# event is a small dense array).
+suppressMessages({
+  library(segmntr)
+  library(ggplot2); library(terra); library(tidyterra); library(scales); library(Hmisc)
+})
+```
+
+```{r loadEvent}
+ev <- readRDS('data/event_sample.rds')
+
+# mask the index field to this event's cells within its bounding box
+spei    <- ev$sedi * ifelse(ev$label == ev$id, 1, NA)
+lons_ev <- ev$lons; lats_ev <- ev$lats; tmes_ev <- ev$tmes
+z       <- seq_along(tmes_ev)
+nxy     <- prod(dim(spei)[1:2])
+rst     <- make_raster(lons_ev, lats_ev)
+ex      <- range(lons_ev); ey <- range(lats_ev)   # event extent (crop the maps)
+
+clrs <- c('#ffffe5', '#fff7bc', '#fee391', '#fec44f', '#fe9929',
+          '#ec7014', '#cc4c02', '#993404', '#662506')
+```
+
+This report is for **event `r ev$id`** (magnitude
+`r round(ev$meta$magnitude, 2)`, duration `r length(z)` time steps,
+`r format(min(tmes_ev))` to `r format(max(tmes_ev))`).
+
+# Spatio-temporal evolution
+
+```{r eventRasterStack, fig.height=6, fig.width=6}
+stck <- rast(rst, nlyr=length(z))
+values(stck) <- vapply(z, function(j) as.vector(spei[,,j]), numeric(nxy))
+names(stck) <- make.unique(format(tmes_ev, '%Y-%m-%d'))
+
+ggplot() +
+  geom_spatraster(data=stck) +
+  geom_sf(data=world_countries(), fill=NA, colour='grey80', linewidth=0.2) +
+  geom_sf(data=world_coastline(), colour='black', linewidth=0.3) +
+  facet_wrap(~lyr) +
+  scale_fill_gradientn(colours=rev(clrs), na.value='white', name='SPEI') +
+  coord_sf(xlim=ex, ylim=ey, expand=FALSE) +
+  ggtitle(paste0('Evolution - event ', ev$id)) +
+  theme_void()
+```
+
+# Integral maps: magnitude
+
+```{r eventIntegralMagnitude}
+event_integral <- apply(spei, c(1, 2), sum, na.rm=TRUE)
+event_integral[event_integral == 0] <- NA
+values(rst) <- as.vector(event_integral)
+
+base_map(rst) +
+  scale_fill_gradientn(colours=rev(clrs), na.value='white', name='SPEI') +
+  ggtitle(paste0('Magnitude (time-integrated SPEI) - event ', ev$id))
+```
+
+# Integral maps: duration
+
+```{r eventIntegralDuration}
+event_duration <- apply(spei, c(1, 2), function(x) sum(!is.na(x)))
+event_duration[event_duration == 0] <- NA
+values(rst) <- as.vector(event_duration)
+
+base_map(rst) +
+  scale_fill_gradientn(colours=clrs, na.value='white', name='Time steps') +
+  ggtitle(paste0('Duration - event ', ev$id))
+```
+
+# Time series: affected area
+
+```{r eventTSarea}
+event_ts <- data.frame(time=tmes_ev)
+ars <- mn <- q10 <- q25 <- q50 <- q75 <- q90 <- NULL
+for (j in z) {
+  spei_v <- as.vector(spei[,,j])
+  values(rst) <- spei_v
+  area_v <- as.vector(values(cell_area(rst)))
+  ars[j] <- total_area(rst)
+  mn[j]  <- weighted.mean(spei_v, area_v, na.rm=TRUE)
+  wq <- wtd.quantile(spei_v, area_v, probs=c(0.1,0.25,0.5,0.75,0.9), na.rm=TRUE)
+  q10[j] <- wq[1]; q25[j] <- wq[2]; q50[j] <- wq[3]; q75[j] <- wq[4]; q90[j] <- wq[5]
+}
+event_ts$area <- ars
+event_ts$q10 <- q10; event_ts$q25 <- q25; event_ts$q50 <- q50
+event_ts$q75 <- q75; event_ts$q90 <- q90
+
+ggplot(event_ts, aes(time, area)) +
+  geom_line() +
+  labs(title=paste0('Area affected - event ', ev$id), x='Time', y='Area (km2)') +
+  scale_y_log10() +
+  theme_bw()
+```
+
+# Time series: intensity
+
+Area-weighted SPEI quantiles over time (median line, 25-75 and 10-90 bands):
+
+```{r eventTSmagnitude}
+ggplot(event_ts, aes(time, q50)) +
+  geom_ribbon(aes(ymin=q10, ymax=q90), alpha=0.15) +
+  geom_ribbon(aes(ymin=q25, ymax=q75), alpha=0.35) +
+  geom_line(linewidth=1) +
+  labs(title=paste0('Intensity - event ', ev$id), x='Time', y='SPEI') +
+  theme_bw()
+```
+
+# Centre of gravity
+
+The value-weighted centroid of the event in each time slice traces its
+migration across space:
+
+```{r eventCenterOfGravity}
+event_cog <- as.data.frame(
+  t(vapply(z, function(i) cog(stck[[i]]), numeric(4)))
+)   # cog_x, cog_x.sd, cog_y, cog_y.sd
+
+labels.df <- data.frame(cog_x=event_cog$cog_x, cog_y=event_cog$cog_y,
+                        text=format(tmes_ev, '%Y-%m'))
+labels.df <- labels.df[seq(1, nrow(labels.df), 2), ]
+
+values(rst) <- as.vector(event_duration)
+base_map(rst) +
+  scale_fill_gradientn(colours=clrs, na.value='white', name='Time steps') +
+  geom_path(data=event_cog, aes(cog_x, cog_y), colour='dodgerblue',
+            inherit.aes=FALSE) +
+  geom_point(data=event_cog, aes(cog_x, cog_y), colour='blue',
+             inherit.aes=FALSE) +
+  geom_text(data=labels.df, aes(cog_x, cog_y, label=text), inherit.aes=FALSE,
+            check_overlap=TRUE, nudge_x=0.5, size=3, fontface='bold') +
+  ggtitle(paste0('Centre of gravity - event ', ev$id))
+```

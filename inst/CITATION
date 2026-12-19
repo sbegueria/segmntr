@@ -1,0 +1,10 @@
+bibentry(
+  bibtype = "Manual",
+  title   = "segmntr: Geophysical Event Catalogues from Segmented spar Cubes",
+  author  = person("Santiago", "Beguería"),
+  year    = "2026",
+  note    = "R package version 0.2.0",
+  url     = "https://github.com/sbegueria/segmntr",
+  # TODO: add the Zenodo DOI of the release here (doi = "10.5281/zenodo.XXXXXXX")
+  header  = "To cite segmntr in publications, please use:"
+)

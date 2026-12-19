@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "segmntr: Geophysical Event Catalogues from Segmented spar Cubes"
+version: 0.2.0
+# TODO: set to the actual release date
+date-released: 2026-12-18
+# TODO: add the Zenodo DOI once the release is archived, e.g.
+# doi: 10.5281/zenodo.XXXXXXX
+license: GPL-3.0-only
+repository-code: "https://github.com/sbegueria/segmntr"
+authors:
+  - family-names: Beguería
+    given-names: Santiago
+keywords:
+  - R
+  - event detection
+  - drought
+  - spatio-temporal segmentation
+  - event catalogue
