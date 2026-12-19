@@ -4,8 +4,8 @@ type: software
 title: "segmntr: Geophysical Event Catalogues from Segmented spar Cubes"
 version: 0.2.0
 date-released: 2026-12-19
-# TODO: add the Zenodo DOI once the release is archived, e.g.
-# doi: 10.5281/zenodo.XXXXXXX
+# Concept DOI, which resolves to the latest archived version.
+doi: 10.5281/zenodo.25402123
 license: GPL-3.0-only
 repository-code: "https://github.com/sbegueria/segmntr"
 authors:
