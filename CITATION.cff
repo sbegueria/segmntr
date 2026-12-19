@@ -11,6 +11,8 @@ repository-code: "https://github.com/sbegueria/segmntr"
 authors:
   - family-names: Beguería
     given-names: Santiago
+  - family-names: Latorre
+    given-names: Borja
 keywords:
   - R
   - event detection

@@ -1,7 +1,8 @@
-# segmntr
+# segmntr <img src="man/figures/logo.png" align="right" height="139" alt="segmntr logo" />
 
 <!-- badges: start -->
-<!-- TODO after the first push: R-CMD-check badge and Zenodo DOI badge -->
+[![R-CMD-check](https://github.com/sbegueria/segmntr/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/sbegueria/segmntr/actions/workflows/R-CMD-check.yaml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25402123.svg)](https://doi.org/10.5281/zenodo.25402123)
 <!-- badges: end -->
 
 `segmntr` builds catalogues of space-time events from gridded geophysical

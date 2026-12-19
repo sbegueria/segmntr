@@ -25,5 +25,10 @@ Useful links:
 \author{
 \strong{Maintainer}: Santiago Beguería \email{santiago.begueria@csic.es}
 
+Authors:
+\itemize{
+  \item Borja Latorre
+}
+
 }
 \keyword{internal}

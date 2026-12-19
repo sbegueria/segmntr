@@ -27,5 +27,5 @@ grid step. Rows of the raster run from north to south whatever the order of
 \examples{
 r <- make_raster(seq(-179.75, 179.75, by = 0.5), seq(89.75, -89.75, by = -0.5))
 terra::res(r)                 # 0.5 0.5
-as.vector(terra::ext(r))      # -180 180 -90 90
+as.vector(terra::ext(r))      # xmin -180, xmax 180, ymin -90, ymax 90
 }

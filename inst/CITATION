@@ -1,7 +1,7 @@
 bibentry(
   bibtype = "Manual",
   title   = "segmntr: Geophysical Event Catalogues from Segmented spar Cubes",
-  author  = person("Santiago", "Beguería"),
+  author  = c(person("Santiago", "Beguería"), person("Borja", "Latorre")),
   year    = "2026",
   note    = "R package version 0.2.0",
   url     = "https://github.com/sbegueria/segmntr",

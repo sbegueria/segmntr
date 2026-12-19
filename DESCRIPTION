@@ -1,9 +1,10 @@
 Package: segmntr
 Title: Geophysical Event Catalogues from Segmented spar Cubes
 Version: 0.2.0
-Authors@R:
+Authors@R: c(
     person("Santiago", "Beguería", email = "santiago.begueria@csic.es",
-           role = c("aut", "cre"))
+           role = c("aut", "cre")),
+    person("Borja", "Latorre", role = "aut"))
 Description: The geophysical workflow layer on top of the spar out-of-core
     segmentation engine. Reads gridded cubes from netCDF, turns a segmented spar
     label cube into an event catalogue with physically weighted per-event metrics
