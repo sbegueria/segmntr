@@ -112,10 +112,10 @@ base_map(rst) +
 
 ## Segmentation
 
-[`segment()`](https://rdrr.io/pkg/spar/man/segment.html) labels the 3D
-connected components: each contiguous run of active cells in space and
-time becomes an event with a unique `id`, written back into `drought`.
-It returns one row of metadata per event.
+[`segment()`](https://sbegueria.github.io/spar/reference/segment.html)
+labels the 3D connected components: each contiguous run of active cells
+in space and time becomes an event with a unique `id`, written back into
+`drought`. It returns one row of metadata per event.
 
 ``` r
 
@@ -193,11 +193,13 @@ ggplot(seg, aes(z_ext, area, colour=magnitude)) +
 ## Summary
 
 This is the whole `segmntr` workflow:
-[`spar()`](https://rdrr.io/pkg/spar/man/spar.html) -\>
-[`spar.thres()`](https://rdrr.io/pkg/spar/man/spar.thres.html) -\>
-[`open()`](https://rdrr.io/pkg/spar/man/open.html)/[`close()`](https://rdrr.io/pkg/spar/man/close.html)
--\> [`segment()`](https://rdrr.io/pkg/spar/man/segment.html) -\>
-per-event metrics. The same steps run on the full global cube in the
+[`spar()`](https://sbegueria.github.io/spar/reference/spar.html) -\>
+[`spar.thres()`](https://sbegueria.github.io/spar/reference/spar.thres.html)
+-\>
+[`open()`](https://sbegueria.github.io/spar/reference/open.html)/[`close()`](https://sbegueria.github.io/spar/reference/close.html)
+-\>
+[`segment()`](https://sbegueria.github.io/spar/reference/segment.html)
+-\> per-event metrics. The same steps run on the full global cube in the
 analysis notebooks; the only difference is scale. The event catalogue
 produced here feeds the single-event report in the vignette
 `single_event`.

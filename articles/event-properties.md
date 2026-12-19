@@ -45,7 +45,7 @@ meaning.
 
 | Column | Meaning | Unit |
 |----|----|----|
-| `id`, `size` | event id and number of cells, from [`spar::segment()`](https://rdrr.io/pkg/spar/man/segment.html) | cells |
+| `id`, `size` | event id and number of cells, from [`spar::segment()`](https://sbegueria.github.io/spar/reference/segment.html) | cells |
 | `x_min` … `z_max` | bounding box | cell indices |
 | `x_ext`, `y_ext` | extent of the bounding box | cells |
 | `z_ext` | duration | time steps |

@@ -51,7 +51,7 @@
 <ul><li>
 <code><a href="../reference/read_cube.html">read_cube()</a></code> (terra) and <code><a href="../reference/read_cube_nc.html">read_cube_nc()</a></code> (ncdf4) read a netCDF cube and return it as (longitude, latitude north first, time), with coordinates and dates.</li>
 <li>
-<code><a href="../reference/event_metrics.html">event_metrics()</a></code> turns the table returned by <code><a href="https://rdrr.io/pkg/spar/man/segment.html" class="external-link">spar::segment()</a></code> into an event catalogue: duration, area, mean area, space-time volume, integrated severity, dates, centroid coordinates, and the magnitudes <code>magnitude = log10(area)</code>, <code>m_stvol</code> and <code>m_severity</code>.</li>
+<code><a href="../reference/event_metrics.html">event_metrics()</a></code> turns the table returned by <code><a href="https://sbegueria.github.io/spar/reference/segment.html" class="external-link">spar::segment()</a></code> into an event catalogue: duration, area, mean area, space-time volume, integrated severity, dates, centroid coordinates, and the magnitudes <code>magnitude = log10(area)</code>, <code>m_stvol</code> and <code>m_severity</code>.</li>
 <li>Spatial helpers: <code><a href="../reference/make_raster.html">make_raster()</a></code>, <code><a href="../reference/cell_area.html">cell_area()</a></code>, <code><a href="../reference/total_area.html">total_area()</a></code>, <code><a href="../reference/cog.html">cog()</a></code>.</li>
 <li>Map helpers with Natural Earth boundaries: <code><a href="../reference/base_map.html">base_map()</a></code>, <code><a href="../reference/boundary_layers.html">boundary_layers()</a></code>, <code><a href="../reference/world_countries.html">world_countries()</a></code>, <code><a href="../reference/world_coastline.html">world_coastline()</a></code>.</li>
 <li>
@@ -72,7 +72,7 @@
 </ul></div>
 <div class="section level3">
 <h3 id="known-issues-0-2-0">Known issues<a class="anchor" aria-label="anchor" href="#known-issues-0-2-0"></a></h3>
-<ul><li>The centroid columns (<code>x_centroid</code>, <code>lon</code>, <code>tme_centroid</code>, …) are the mean cell index truncated to a whole cell, as returned by <code><a href="https://rdrr.io/pkg/spar/man/segment.html" class="external-link">spar::segment()</a></code>. They are used as indices, so they are left as they are.</li>
+<ul><li>The centroid columns (<code>x_centroid</code>, <code>lon</code>, <code>tme_centroid</code>, …) are the mean cell index truncated to a whole cell, as returned by <code><a href="https://sbegueria.github.io/spar/reference/segment.html" class="external-link">spar::segment()</a></code>. They are used as indices, so they are left as they are.</li>
 <li>
 <code>spar</code> is listed in <code>Depends</code> and its methods are not imported in the namespace, so <code>segmntr</code> has to be attached with <code><a href="https://github.com/sbegueria/segmntr" class="external-link">library(segmntr)</a></code> for <code><a href="../reference/event_metrics.html">event_metrics()</a></code> to work.</li>
 <li>

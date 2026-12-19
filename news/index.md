@@ -14,8 +14,8 @@ placeholder.
   first, time), with coordinates and dates.
 - [`event_metrics()`](https://sbegueria.github.io/segmntr/reference/event_metrics.md)
   turns the table returned by
-  [`spar::segment()`](https://rdrr.io/pkg/spar/man/segment.html) into an
-  event catalogue: duration, area, mean area, space-time volume,
+  [`spar::segment()`](https://sbegueria.github.io/spar/reference/segment.html)
+  into an event catalogue: duration, area, mean area, space-time volume,
   integrated severity, dates, centroid coordinates, and the magnitudes
   `magnitude = log10(area)`, `m_stvol` and `m_severity`.
 - Spatial helpers:
@@ -75,8 +75,8 @@ placeholder.
 
 - The centroid columns (`x_centroid`, `lon`, `tme_centroid`, …) are the
   mean cell index truncated to a whole cell, as returned by
-  [`spar::segment()`](https://rdrr.io/pkg/spar/man/segment.html). They
-  are used as indices, so they are left as they are.
+  [`spar::segment()`](https://sbegueria.github.io/spar/reference/segment.html).
+  They are used as indices, so they are left as they are.
 - `spar` is listed in `Depends` and its methods are not imported in the
   namespace, so `segmntr` has to be attached with
   [`library(segmntr)`](https://github.com/sbegueria/segmntr) for

@@ -71,8 +71,8 @@ precipitation, blocking), wherever events are defined by thresholding a
 gridded space-time field.
 
 > With `lower = FALSE`,
-> [`spar.thres()`](https://rdrr.io/pkg/spar/man/spar.thres.html) flags
-> the cells at or above the threshold. The default, `lower = TRUE`,
-> flags the cells at or below it. To make the cleaning periodic as well
-> as the labelling, declare the periodic dimensions first with
-> `periodic(temp, c(TRUE, FALSE, FALSE))`.
+> [`spar.thres()`](https://sbegueria.github.io/spar/reference/spar.thres.html)
+> flags the cells at or above the threshold. The default,
+> `lower = TRUE`, flags the cells at or below it. To make the cleaning
+> periodic as well as the labelling, declare the periodic dimensions
+> first with `periodic(temp, c(TRUE, FALSE, FALSE))`.

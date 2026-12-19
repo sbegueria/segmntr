@@ -101,10 +101,10 @@
 <span>    <span class="fu"><a href="https://rdrr.io/r/base/outer.html" class="external-link">outer</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">exp</a></span><span class="op">(</span><span class="op">-</span><span class="op">(</span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">40</span><span class="op">)</span> <span class="op">-</span> <span class="fl">20</span><span class="op">)</span><span class="op">^</span><span class="fl">2</span> <span class="op">/</span> <span class="fl">60</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">exp</a></span><span class="op">(</span><span class="op">-</span><span class="op">(</span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">30</span><span class="op">)</span> <span class="op">-</span> <span class="fl">15</span><span class="op">)</span><span class="op">^</span><span class="fl">2</span> <span class="op">/</span> <span class="fl">60</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">thres</span> <span class="op">&lt;-</span> <span class="op">-</span><span class="fl">1.28</span></span>
-<span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/spar/man/spar.html" class="external-link">spar</a></span><span class="op">(</span><span class="va">idx</span> <span class="op">*</span> <span class="fl">1000</span><span class="op">)</span>                <span class="co"># spar stores integers: scale first</span></span>
-<span><span class="fu"><a href="https://rdrr.io/pkg/spar/man/spar.thres.html" class="external-link">spar.thres</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">thres</span> <span class="op">*</span> <span class="fl">1000</span><span class="op">)</span>          <span class="co"># flag cells at or below the threshold</span></span>
-<span><span class="fu"><a href="https://rdrr.io/pkg/spar/man/open.html" class="external-link">open</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>; <span class="fu"><a href="https://rdrr.io/pkg/spar/man/close.html" class="external-link">close</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>                    <span class="co"># clean the flagged set</span></span>
-<span><span class="va">seg</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/spar/man/segment.html" class="external-link">segment</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>                    <span class="co"># label the events; x now holds the ids</span></span>
+<span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://sbegueria.github.io/spar/reference/spar.html" class="external-link">spar</a></span><span class="op">(</span><span class="va">idx</span> <span class="op">*</span> <span class="fl">1000</span><span class="op">)</span>                <span class="co"># spar stores integers: scale first</span></span>
+<span><span class="fu"><a href="https://sbegueria.github.io/spar/reference/spar.thres.html" class="external-link">spar.thres</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">thres</span> <span class="op">*</span> <span class="fl">1000</span><span class="op">)</span>          <span class="co"># flag cells at or below the threshold</span></span>
+<span><span class="fu"><a href="https://sbegueria.github.io/spar/reference/open.html" class="external-link">open</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>; <span class="fu"><a href="https://sbegueria.github.io/spar/reference/close.html" class="external-link">close</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>                    <span class="co"># clean the flagged set</span></span>
+<span><span class="va">seg</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://sbegueria.github.io/spar/reference/segment.html" class="external-link">segment</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>                    <span class="co"># label the events; x now holds the ids</span></span>
 <span></span>
 <span><span class="va">rst</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/make_raster.html">make_raster</a></span><span class="op">(</span><span class="va">lons</span>, <span class="va">lats</span><span class="op">)</span></span>
 <span><span class="va">events</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/event_metrics.html">event_metrics</a></span><span class="op">(</span><span class="va">seg</span>, <span class="va">x</span>, <span class="va">idx</span>, <span class="va">rst</span>, <span class="va">thres</span>, <span class="va">lons</span>, <span class="va">lats</span>, <span class="va">tmes</span><span class="op">)</span></span>
@@ -127,12 +127,16 @@
 <div class="section level2">
 <h2 id="citation">Citation<a class="anchor" aria-label="anchor" href="#citation"></a>
 </h2>
-<p>Run <code>citation("segmntr")</code>, or see <code>CITATION.cff</code>.</p>
+<p>If you use <code>segmntr</code>, please cite it as:</p>
+<blockquote>
+<p>Beguería, S. and Latorre, B. (2026). <em>segmntr: Geophysical Event Catalogues from Segmented spar Cubes</em>. R package version 0.2.0. <a href="https://doi.org/10.5281/zenodo.25402123" class="external-link uri">https://doi.org/10.5281/zenodo.25402123</a></p>
+</blockquote>
+<p>The DOI resolves to the latest archived version, and each release has its own DOI on the Zenodo record. The same citation is available in R with <code>citation("segmntr")</code>, with a BibTeX entry, and in machine-readable form in <a href="CITATION.cff"><code>CITATION.cff</code></a>.</p>
 </div>
 <div class="section level2">
 <h2 id="use-of-ai-tools">Use of AI tools<a class="anchor" aria-label="anchor" href="#use-of-ai-tools"></a>
 </h2>
-<p>AI coding assistants were used to help write documentation and tests and to review the code. The author reviewed all the work and is responsible for it.</p>
+<p>AI coding assistants were used to help write documentation and tests and to review the code. The authors reviewed all the work and are responsible for it.</p>
 </div>
 <div class="section level2">
 <h2 id="licence">Licence<a class="anchor" aria-label="anchor" href="#licence"></a>
