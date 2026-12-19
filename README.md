@@ -83,12 +83,21 @@ See `NEWS.md` for the known issues of this version. Coordinates passed to
 
 ## Citation
 
-Run `citation("segmntr")`, or see `CITATION.cff`.
+If you use `segmntr`, please cite it as:
+
+> Beguería, S. and Latorre, B. (2026). *segmntr: Geophysical Event Catalogues
+> from Segmented spar Cubes*. R package version 0.2.0.
+> <https://doi.org/10.5281/zenodo.25402123>
+
+The DOI resolves to the latest archived version, and each release has its own
+DOI on the Zenodo record. The same citation is available in R with
+`citation("segmntr")`, with a BibTeX entry, and in machine-readable form in
+[`CITATION.cff`](CITATION.cff).
 
 ## Use of AI tools
 
 AI coding assistants were used to help write documentation and tests and to
-review the code. The author reviewed all the work and is responsible for it.
+review the code. The authors reviewed all the work and are responsible for it.
 
 ## Licence
 
